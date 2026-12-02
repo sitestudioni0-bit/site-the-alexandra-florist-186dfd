@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="The Alexandra Florist. Speak directly with the team for flower order enquiries.">
+  <title>The Alexandra Florist</title>
+  <style>
+    :root {
+      --paper: #f6f3eb;
+      --ink: #303b31;
+      --muted: #687064;
+      --line: #d7d9cb;
+      --wine: #733d4b;
+      --pink: #dca9aa;
+      --leaf: #647456;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--wine); outline-offset: 6px; }
+    .skip {
+      position: absolute;
+      top: -80px;
+      left: 20px;
+      padding: 14px;
+      background: var(--ink);
+      color: white;
+      z-index: 10;
+    }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
+    header {
+      min-height: 116px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .wordmark {
+      text-decoration: none;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 26px;
+      line-height: 1.08;
+    }
+    .wordmark span {
+      display: block;
+      margin-top: 9px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .nav-link:hover { color: var(--wine); border-color: var(--wine); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 45px;
+      padding-block: 65px 78px;
+      min-height: 690px;
+    }
+    .eyebrow {
+      font-size: 10px;
+      line-height: 1.6;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+    h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+    h1 {
+      margin: 30px 0;
+      font-size: clamp(66px, 7.8vw, 108px);
+      line-height: .98;
+      letter-spacing: -.065em;
+    }
+    h1 em { font-weight: 400; color: var(--wine); }
+    .intro {
+      max-width: 335px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 38px;
+      margin-top: 32px;
+      padding: 18px 23px;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: .04em;
+      transition: background .2s;
+    }
+    .button:hover { background: var(--wine); }
+    .button span { font-size: 19px; line-height: 1; }
+    figure { margin: 0; position: relative; }
+    .art {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #e9eadd;
+      border-radius: 48% 48% 2px 2px;
+    }
+    figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .enquiries {
+      border-top: 1px solid var(--line);
+      padding-block: 60px 70px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+    }
+    h2 { font-size: clamp(32px, 3.5vw, 46px); line-height: 1.15; margin: 18px 0 0; letter-spacing: -.035em; }
+    .enquiry-copy { align-self: center; max-width: 400px; }
+    .enquiry-copy p { color: var(--muted); font-size: 15px; line-height: 1.85; margin: 0; }
+    .enquiry-copy .small { margin-top: 17px; font-size: 12px; }
+    footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding-block: 30px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+    .footer-name { font-family: Georgia, 'Times New Roman', serif; font-size: 20px; }
+    .footer-note { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
+    @media (min-width: 1400px) { .hero { gap: 100px; } }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 40px); }
+      header { min-height: 95px; gap: 18px; }
+      .wordmark { font-size: 23px; }
+      .nav-link { font-size: 10px; letter-spacing: .05em; }
+      .hero { grid-template-columns: 1fr; gap: 45px; padding-block: 44px; min-height: auto; }
+      h1 { font-size: clamp(65px, 16vw, 96px); margin-block: 26px; }
+      .intro { max-width: 380px; }
+      figure { width: min(100%, 470px); margin-inline: auto; }
+      .enquiries { grid-template-columns: 1fr; gap: 26px; padding-block: 42px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="wordmark" href="./" aria-label="The Alexandra Florist home">
+      The Alexandra
+      <span>Florist</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" href="#enquiries">Flower enquiries ↗</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">The Alexandra Florist</div>
+        <h1 id="hero-title">Flowers,<br><em>simply.</em></h1>
+        <p class="intro">Welcome to The Alexandra Florist. For flower order enquiries, speak directly with our team.</p>
+        <a class="button" href="#enquiries">Enquire about flowers <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <figure>
+        <svg class="art" viewBox="0 0 500 570" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="art-title art-desc">
+          <title id="art-title">A botanical study</title>
+          <desc id="art-desc">An illustration of pink and burgundy flowers with flowing green stems on a soft sage background.</desc>
+          <defs>
+            <radialGradient id="petal">
+              <stop offset="0" stop-color="#bd7783"/>
+              <stop offset="1" stop-color="#e5b9b8"/>
+            </radialGradient>
+            <radialGradient id="darkpetal">
+              <stop offset="0" stop-color="#542d3a"/>
+              <stop offset="1" stop-color="#99596a"/>
+            </radialGradient>
+          </defs>
+          <circle cx="256" cy="248" r="169" fill="#f0eee3" opacity=".7"/>
+          <g fill="none" stroke="#647456" stroke-width="3" stroke-linecap="round">
+            <path d="M247 570C265 468 254 324 205 173"/>
+            <path d="M250 570C264 434 314 355 345 259"/>
+            <path d="M246 570C226 477 189 384 135 309"/>
+            <path d="M259 545C294 415 359 380 394 355"/>
+            <path d="M249 512C284 353 282 233 305 146"/>
+          </g>
+          <g fill="#778366">
+            <path d="M249 473C186 448 170 408 171 381C219 398 242 424 249 473Z"/>
+            <path d="M260 429C263 373 286 346 309 337C311 377 291 408 260 429Z"/>
+            <path d="M226 344C184 331 164 296 164 265C203 281 223 308 226 344Z"/>
+            <path d="M290 427C323 386 355 386 379 395C349 422 321 431 290 427Z"/>
+            <path d="M206 466C169 462 130 433 123 406C163 406 192 431 206 466Z"/>
+            <path d="M281 286C305 248 327 237 344 239C333 266 312 285 281 286Z"/>
+          </g>
+          <g transform="translate(202 173)" fill="url(#petal)">
+            <ellipse cx="0" cy="-36" rx="31" ry="49" transform="rotate(-8)"/>
+            <ellipse cx="0" cy="-36" rx="31" ry="49" transform="rotate(44)"/>
+            <ellipse cx="0" cy="-36" rx="31" ry="49" transform="rotate(96)"/>
+            <ellipse cx="0" cy="-36" rx="31" ry="49" transform="rotate(148)"/>
+            <ellipse cx="0" cy="-36" rx="31" ry="49" transform="rotate(200)"/>
+            <ellipse cx="0" cy="-36" rx="31" ry="49" transform="rotate(252)"/>
+            <ellipse cx="0" cy="-36" rx="31" ry="49" transform="rotate(304)"/>
+            <circle r="23" fill="#75424d"/>
+            <circle r="13" fill="#b59765"/>
+            <g fill="#ead4a0">
+              <circle cx="-8" cy="-4" r="2"/><circle cx="5" cy="-7" r="2"/>
+              <circle cx="1" cy="3" r="2"/><circle cx="8" cy="5" r="2"/><circle cx="-6" cy="8" r="2"/>
+            </g>
+          </g>
+          <g transform="translate(345 265)" fill="url(#darkpetal)">
+            <ellipse cy="-25" rx="24" ry="37"/>
+            <ellipse cy="-25" rx="24" ry="37" transform="rotate(60)"/>
+            <ellipse cy="-25" rx="24" ry="37" transform="rotate(120)"/>
+            <ellipse cy="-25" rx="24" ry="37" transform="rotate(180)"/>
+            <ellipse cy="-25" rx="24" ry="37" transform="rotate(240)"/>
+            <ellipse cy="-25" rx="24" ry="37" transform="rotate(300)"/>
+            <circle r="15" fill="#c4a573"/>
+            <circle r="8" fill="#66513b"/>
+          </g>
+          <g transform="translate(133 304) rotate(-25)" fill="url(#petal)">
+            <ellipse cy="-18" rx="19" ry="29"/>
+            <ellipse cy="-18" rx="19" ry="29" transform="rotate(72)"/>
+            <ellipse cy="-18" rx="19" ry="29" transform="rotate(144)"/>
+            <ellipse cy="-18" rx="19" ry="29" transform="rotate(216)"/>
+            <ellipse cy="-18" rx="19" ry="29" transform="rotate(288)"/>
+            <circle r="12" fill="#a28a55"/>
+          </g>
+          <g transform="translate(306 143) rotate(15)">
+            <path d="M0 20C-32 1-24-32-9-34C-2-47 16-35 19-25C36-11 22 12 0 20Z" fill="#b67e88"/>
+            <path d="M0 25C-12 16-20 9-22-3L0 12L18-4C17 11 8 22 0 25Z" fill="#647456"/>
+          </g>
+          <g transform="translate(393 354) rotate(48)">
+            <path d="M0 16C-25 0-22-26-7-28C4-38 19-25 19-17C27-3 17 11 0 16Z" fill="#d4a2a4"/>
+            <path d="M0 21L-17-2L0 9L15-3C12 12 6 19 0 21Z" fill="#647456"/>
+          </g>
+        </svg>
+        <figcaption><span>A botanical study</span><span>The Alexandra Florist</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="enquiries" class="enquiries" aria-labelledby="enquiries-title">
+      <div>
+        <div class="eyebrow">Flower order enquiries</div>
+        <h2 id="enquiries-title">Let’s start with flowers.</h2>
+      </div>
+      <div class="enquiry-copy">
+        <p>Please contact The Alexandra Florist directly to discuss your flower order enquiry with the team.</p>
+        <p class="small">Orders and enquiries are not taken through this website.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span class="footer-name">The Alexandra Florist</span>
+      <span class="footer-note">Flowers, simply.</span>
+    </div>
+  </footer>
+</body>
+</html>
